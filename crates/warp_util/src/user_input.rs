@@ -7,7 +7,7 @@ use std::{
 ///
 /// Use this to prevent logging user input in production builds. In local development builds, the
 /// value will still be shown.
-#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Default)]
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
 pub struct UserInput<T>(T);
 
 impl<T> UserInput<T> {
@@ -17,6 +17,12 @@ impl<T> UserInput<T> {
 
     pub fn into_inner(self) -> T {
         self.0
+    }
+}
+
+impl<T> From<T> for UserInput<T> {
+    fn from(value: T) -> Self {
+        Self(value)
     }
 }
 
